@@ -149,7 +149,9 @@ class TestInterfazIntegracion(unittest.TestCase):
         self.app.agregar_fila(longitud_def="6000", cantidad_def="1")
         self.app.calcular_corte()
         mensaje = self.app.lbl_mensaje.cget("text").lower()
-        self.assertTrue("excede" in mensaje or "mayor" in mensaje)
+        self.assertTrue(
+        "supera" in mensaje or "excede" in mensaje or "mayor" in mensaje
+        )
 
         # 5. Cantidad de pieza vacía o inválida
         self._limpiar_filas()
